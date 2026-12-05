@@ -24,6 +24,7 @@ The page in `docs/` loads three.js from jsDelivr. The model is embedded in `docs
 - dark colours by default, with a Light / Dark switch that the browser remembers
 - an oak herringbone floor, drawn in the browser by `docs/floor.js` (600 × 120 mm planks, spines parallel to the window wall)
 - furniture: a 2-seater sofa and glass coffee table facing a standing desk with speakers, a Persian rug, a leather armchair, and in the bed nook a 180 cm bed with a nightstand and lamp. Sizes and positions are in [`dimensions.md`](dimensions.md#furniture-in-the-model). The rug's pattern is drawn by `docs/rug.js`. The page shows the lamp switched on.
+- five plants placed by feng shui: a money tree, a rubber plant, a jade plant on the desk, basil in the kitchen and a pothos in the bathroom. The reasons are in [`dimensions.md`](dimensions.md#plants-and-feng-shui).
 
 ## Putting it online with Vercel
 
@@ -49,8 +50,8 @@ Things to know:
 
 ## Updating the model
 
-1. Change the parameters in `Korter 32.sc` in SolidCraft. Note the new value in `dimensions.md`. Furniture moves with `SofaX`, `SofaY`, `RugX`, `RugY`, `TableX`, `TableY`, `ChairX`, `ChairY`, `ChairA`, `DeskY`, `DeskH`, `BedX`, `BedY`, `NightX` and `NightY`. The sofa's width is `SofaW` and the bed's size `BedW` × `BedL`. The banana on the coffee table follows the table; `BananaX`, `BananaY` and `BananaA` move and turn it. `BdSlide` opens and closes the bathroom's pocket door (0 closed, 800 fully open).
-2. Export to glTF (`file.export`, format `glb`, `chord: 2`), replacing `Korter 32.glb`. The 2 mm chord tolerance keeps the file about 0.6 MB. The default is several times larger.
+1. Change the parameters in `Korter 32.sc` in SolidCraft. Note the new value in `dimensions.md`. Furniture moves with `SofaX`, `SofaY`, `RugX`, `RugY`, `TableX`, `TableY`, `ChairX`, `ChairY`, `ChairA`, `DeskY`, `DeskH`, `BedX`, `BedY`, `NightX` and `NightY`. The sofa's width is `SofaW` and the bed's size `BedW` × `BedL`. The banana on the coffee table follows the table; `BananaX`, `BananaY` and `BananaA` move and turn it. `BdSlide` opens and closes the bathroom's pocket door (0 closed, 800 fully open). The two floor plants move with `MoneyX`, `MoneyY`, `RubberX` and `RubberY`; the jade plant on the desk follows `DeskY` and `DeskH`.
+2. Export to glTF (`file.export`, format `glb`, `chord: 2`), replacing `Korter 32.glb`. The 2 mm chord tolerance keeps the file about 1.3 MB, about half of it the plants. The default is several times larger.
 3. Rebuild `docs/model.js` from the new `.glb`. It is `window.KORTER32_GLB="<base64 of the .glb>";`.
 
 The herringbone in `Korter 32.sc` is a decal (an image on the floor's top face). It shows in SolidCraft's viewport but not in its renders or the `.glb`. If the room size changes, update the floor plane size in `docs/index.html` too.

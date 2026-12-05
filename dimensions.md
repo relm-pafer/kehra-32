@@ -110,11 +110,43 @@ Each piece is its own component in `Korter 32.sc`. To move a piece, change its p
 | Nightstand, mid-century style: two drawers, brass knobs, splayed teak legs | 380 × 350 × 560 | assumed, sized for the gap | between the bed and the hall wall, against the stairwell wall | `NightX`, `NightY` |
 | Table lamp, mid-century style: teak base, brass stem, mustard shade | 290 high, shade 210 across | assumed | on the nightstand | follows `NightX`, `NightY` |
 | Banana, for scale | about 200 long with the stem, 36 thick | an average banana | on the coffee table glass | `BananaX`, `BananaY`, `BananaA`; follows the table |
+| Money tree (pachira), braided trunk, blue glazed pot | about 1370 high; pot 270 across, 270 high | assumed | wealth corner: centre 230, 4625, between the desk and the armchair | `MoneyX`, `MoneyY` |
+| Rubber plant (ficus), terracotta pot | about 1580 high; pot 300 across, 300 high | assumed | family area: centre 250, 2570, at the end of the wardrobe, 13 cm before the desk | `RubberX`, `RubberY` |
+| Jade plant, black pot | about 250 high; pot 110 across | assumed | the desk's far-left corner, beside the speaker | follows `DeskY`, `DeskH` |
+| Basil, terracotta pot | about 300 high; pot 124 across | assumed | kitchen worktop, between the sink and the hob | – |
+| Golden pothos, white pot | pot 124 across; vines hang about 300 below the vanity top | assumed | bathroom vanity, at the end nearest the door | – |
 
 - Around the sofa: 1.3 m to the kitchen fronts behind it. The bathroom door slides into the wall, so nothing swings into that path. The rug starts 81 cm from the desk, which leaves standing room at the desk.
 - The shop pages give the armchair's depth as 54 cm, which is probably the seat. The model's chair is about 83 cm deep with the back reclined.
 - A 180 cm bed against the bathroom wall leaves 46 cm to the hall wall, or 43 cm past the duvet. That fits a nightstand about 38 cm wide. A 160 cm bed would leave about 65 cm. `BedX` follows `BedW`, so the bed stays against the bathroom wall when its width changes.
 - The rug's pattern in the web viewer is drawn to look like the photo: red field, navy-and-ivory medallion, light-blue corners. In SolidCraft the rug is plain red.
+
+### Plants and feng shui
+
+The plants are placed with the feng shui bagua, a grid of nine areas.
+
+**How the grid is placed:**
+- It is laid over the plan with its bottom edge on the entrance wall, as the Black Hat school does. That method needs no compass.
+- The classical compass method would give different areas, and the plan doesn't say which way the balcony faces.
+
+**What goes where:**
+- **Wealth, the far-left corner (a wood area):** the money tree, the classic wealth plant, between the desk and the armchair. Its pot is blue, because water feeds wood. Metal or white pots are avoided in the wood areas, because metal cuts wood.
+- **Family, the middle of the left wall (also wood):** the rubber plant.
+- **The desk:** the same grid over the desk, seen from where you stand, puts wealth in its far-left corner. The jade plant, with its coin-shaped leaves, goes there.
+- **Kitchen:** the sink (water) and the hob (fire) are side by side. A plant between them (wood) is the usual remedy, so the basil stands there.
+- **Bathroom:** water drains energy away, and a living plant counters it. The pothos copes with little light.
+
+**Rules followed:**
+- Soft, rounded leaves only: no cacti or spiky plants.
+- Nothing in the bed nook, which should stay calm.
+- No plant in a path or in the way to the bathroom.
+- Feng shui counts a dying plant against you, so the plants have to be kept healthy.
+
+**Light:**
+- The money tree gets daylight from the left window.
+- The rubber plant stands about 3.3 m from the windows. It copes, but grows slowly; turn it now and then.
+- Basil wants sun, so move it to a window in summer.
+- The bathroom has no window. Give the pothos time by a window now and then, or a small grow light.
 
 ## To measure on site
 
