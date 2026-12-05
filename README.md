@@ -21,6 +21,7 @@ The page in `docs/` loads three.js from jsDelivr. The model is embedded in `docs
 
 - a 3D overview, a top-down plan and an inside view
 - a measuring tool: click two points to get the distance between them
+- dark colours by default, with a Light / Dark switch that the browser remembers
 - an oak herringbone floor, drawn in the browser by `docs/floor.js` (600 × 120 mm planks, spines parallel to the window wall)
 - furniture: a 2-seater sofa and glass coffee table facing a standing desk with speakers, a Persian rug, a leather armchair, and in the bed nook a 180 cm bed with a nightstand and lamp. Sizes and positions are in [`dimensions.md`](dimensions.md#furniture-in-the-model). The rug's pattern is drawn by `docs/rug.js`. The page shows the lamp switched on.
 

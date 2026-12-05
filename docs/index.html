@@ -1,8 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121417">
+<script>
+/* Colour theme: dark unless the visitor picks light. The choice is remembered on this device. */
+(() => {
+  const root = document.documentElement, KEY = 'korter32-theme';
+  const apply = t => {
+    root.dataset.theme = t;
+    for (const b of document.querySelectorAll('[data-theme-set]')) b.setAttribute('aria-pressed', String(b.dataset.themeSet === t));
+    const m = document.querySelector('meta[name=theme-color]');
+    if (m) m.content = t === 'dark' ? '#121417' : '#ffffff';
+  };
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved === 'light' ? 'light' : 'dark');
+  document.addEventListener('DOMContentLoaded', () => apply(root.dataset.theme));
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-theme-set]');
+    if (!b) return;
+    apply(b.dataset.themeSet);
+    try { localStorage.setItem(KEY, b.dataset.themeSet); } catch (e) {}
+  });
+})();
+</script>
 <title>Korter 32 model</title>
 <meta name="description" content="A 3D model of Korter 32, Kehra Põhja tn 1: 36.4 m² with an open kitchen and living room, a bed nook, a shower room, a hall and a balcony.">
 <!-- Shared by link only: keeps the page out of search results -->
@@ -22,10 +45,10 @@
 /* VOICE everyday: a calm apartment sheet to share with family before furnishing
    IDEA the architect's sales floor-plan sheet: blue room lettering, a room schedule, a tape measure
    PICTURE the live 3D model, wide, with a click-to-measure tape
-   COLOUR white paper, ink #16181b, plan blue #2337d6, oak floor from the model, tape red #e03a2f
+   COLOUR dark by default, with a switch to white paper; ink #16181b, plan blue #2337d6, oak floor from the model, tape red #e03a2f
    TYPE Barlow Semi Condensed 600 for titles and labels, Barlow for text
    LAYOUT title left with view buttons right, model full width below, schedule and notes in three columns; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#ecebe7);--mute:light-dark(#5b5f66,#a4a8ae);--line:light-dark(#e2dfd8,#2c3035);--stage:light-dark(#f1eee8,#1b1e22);--blue:light-dark(#2337d6,#93a3ff);--chip:light-dark(#ffffff,#24282d);--red:#e03a2f}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#ecebe7);--mute:light-dark(#5b5f66,#a4a8ae);--line:light-dark(#e2dfd8,#2c3035);--stage:light-dark(#f1eee8,#1b1e22);--blue:light-dark(#2337d6,#93a3ff);--chip:light-dark(#ffffff,#24282d);--on:light-dark(#ffffff,#0d1020);--red:#e03a2f}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -43,7 +66,7 @@ h2{font-size:22px;margin-bottom:10px}
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;background:var(--chip);padding:3px}
 .seg button{font:500 15px/1 Barlow,sans-serif;color:var(--ink);background:none;border:0;border-radius:7px;min-height:42px;padding:0 14px;cursor:pointer}
 .seg button:hover{background:color-mix(in srgb,var(--blue) 9%,transparent)}
-.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--on)}
 .seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .stage{position:relative;height:clamp(420px,66vh,760px);background:var(--stage);border-radius:14px;overflow:hidden;touch-action:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -91,6 +114,10 @@ li b{font-weight:600}
    </div>
    <div class="seg" role="group" aria-label="Tools">
     <button type="button" id="bMeasure" aria-pressed="false">Measure</button>
+   </div>
+   <div class="seg" role="group" aria-label="Colour theme">
+    <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+    <button type="button" data-theme-set="dark" aria-pressed="true">Dark</button>
    </div>
   </div>
  </div>
