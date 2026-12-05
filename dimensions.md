@@ -99,6 +99,7 @@ Each piece is its own component in `Korter 32.sc`. To move a piece, change its p
 | Bed: base on a recessed plinth, mattress with a fitted sheet, duvet with a turned-down sheet, two pillows | 1800 × 2000; mattress top 550 high (base 330 including an 80 plinth, mattress 220) | assumed, 180 cm wide | bed nook: head 20 from the stairwell wall, 35 from the bathroom wall, as the developer's plan draws the bed | `BedW`, `BedL`, `BedX`, `BedY` |
 | Nightstand, mid-century style: two drawers, brass knobs, splayed teak legs | 380 × 350 × 560 | assumed, sized for the gap | between the bed and the hall wall, against the stairwell wall | `NightX`, `NightY` |
 | Table lamp, mid-century style: teak base, brass stem, mustard shade | 290 high, shade 210 across | assumed | on the nightstand | follows `NightX`, `NightY` |
+| Banana, for scale | about 200 long with the stem, 36 thick | an average banana | on the coffee table glass | `BananaX`, `BananaY`, `BananaA`; follows the table |
 
 - Around the sofa: 1.3 m to the kitchen fronts behind it, and the open bathroom door clears its back corner by about 10 cm. The rug starts 81 cm from the desk, which leaves standing room at the desk.
 - The shop pages give the armchair's depth as 54 cm, which is probably the seat. The model's chair is about 83 cm deep with the back reclined.

@@ -49,7 +49,7 @@ Things to know:
 
 ## Updating the model
 
-1. Change the parameters in `Korter 32.sc` in SolidCraft. Note the new value in `dimensions.md`. Furniture moves with `SofaX`, `SofaY`, `RugX`, `RugY`, `TableX`, `TableY`, `ChairX`, `ChairY`, `ChairA`, `DeskY`, `DeskH`, `BedX`, `BedY`, `NightX` and `NightY`. The sofa's width is `SofaW` and the bed's size `BedW` × `BedL`.
+1. Change the parameters in `Korter 32.sc` in SolidCraft. Note the new value in `dimensions.md`. Furniture moves with `SofaX`, `SofaY`, `RugX`, `RugY`, `TableX`, `TableY`, `ChairX`, `ChairY`, `ChairA`, `DeskY`, `DeskH`, `BedX`, `BedY`, `NightX` and `NightY`. The sofa's width is `SofaW` and the bed's size `BedW` × `BedL`. The banana on the coffee table follows the table; `BananaX`, `BananaY` and `BananaA` move and turn it.
 2. Export to glTF (`file.export`, format `glb`, `chord: 2`), replacing `Korter 32.glb`. The 2 mm chord tolerance keeps the file about 0.6 MB. The default is several times larger.
 3. Rebuild `docs/model.js` from the new `.glb`. It is `window.KORTER32_GLB="<base64 of the .glb>";`.
 
