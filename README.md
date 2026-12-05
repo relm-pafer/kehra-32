@@ -21,6 +21,7 @@ The page in `docs/` loads three.js from jsDelivr. The model is embedded in `docs
 - a 3D overview, a top-down plan and an inside view
 - room names with areas
 - a measuring tool: click two points to get the distance between them
+- an oak herringbone floor, drawn in the browser by `docs/floor.js` (600 × 120 mm planks, spines parallel to the window wall)
 
 To put it online, enable GitHub Pages for this repository from the `main` branch, `/docs` folder.
 
@@ -29,6 +30,8 @@ To put it online, enable GitHub Pages for this repository from the `main` branch
 1. Change the parameters in `Korter 32.sc` in SolidCraft. Note the new value in `dimensions.md`.
 2. Export to glTF (`file.export`, format `glb`), replacing `Korter 32.glb`.
 3. Rebuild `docs/model.js` from the new `.glb`. It is `window.KORTER32_GLB="<base64 of the .glb>";`.
+
+The herringbone in `Korter 32.sc` is a decal (an image on the floor's top face). It shows in SolidCraft's viewport but not in its renders or the `.glb`. If the room size changes, update the floor plane size in `docs/index.html` too.
 
 ## Accuracy
 

@@ -113,6 +113,7 @@ li b{font-weight:600}
    <h2>Doors, windows and fittings</h2>
    <table class="fits">
     <tbody>
+     <tr><td>Floor</td><td>Oak herringbone in the model, 60 × 12 cm planks; tiles in the shower room</td></tr>
      <tr><td>Windows</td><td>Two, 1.80 m wide each, 1.00 m apart</td></tr>
      <tr><td>Entrance door</td><td>1.00 m, opens out to the stairwell</td></tr>
      <tr><td>Bathroom door</td><td>0.80 m, opens into the living room (red on the floor)</td></tr>
@@ -141,6 +142,7 @@ li b{font-weight:600}
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="model.js"></script>
+<script src="floor.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -173,7 +175,24 @@ const start = () => {
   sun.shadow.normalBias = 0.02;
   scene.add(sun, sun.target);
 
-  const persp = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+  // Oak herringbone over the floor, 1 mm above the model's plain floor. It runs under the
+  // walls and fittings, and under the shower-room tiles (3 mm) and the door-swing mark (2 mm).
+  if (window.makeHerringbone) {
+    const art = makeHerringbone(2048), T = art.tileMm;
+    const tex = new THREE.CanvasTexture(art);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    tex.repeat.set(6408 / T, 5871 / T);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(6.408, 5.871),
+      new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, metalness: 0 }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.copy(P(3204, 2935.5, 1));
+    floor.receiveShadow = true;
+    scene.add(floor);
+  }
+
+  const persp = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
   const ortho = new THREE.OrthographicCamera(-5, 5, 5, -5, 0.1, 200);
   ortho.up.set(0, 0, -1); // top view with the balcony at the top of the screen
   const cp = new THREE.OrbitControls(persp, cv);

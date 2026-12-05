@@ -81,6 +81,7 @@ The bathroom's top wall is 115 thick (2510 − 2395). Other interior walls are a
 - Both windows reach the floor (`WinSill` = 0).
 - The shared and stairwell walls are drawn 200 thick and the window wall 380. These only affect how the model looks, not the inside sizes.
 - No ceiling, so you can look in from above.
+- Floor: oak herringbone, 600 × 120 planks laid at 45°, with the spines parallel to the window wall. It is only a picture: a decal in SolidCraft and a drawn texture in the web viewer. The shower room keeps its tiles.
 - There are no wall cabinets, radiators or sockets in the model.
 
 ## To measure on site
