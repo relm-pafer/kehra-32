@@ -22,6 +22,7 @@ The page in `docs/` loads three.js from jsDelivr. The model is embedded in `docs
 - a 3D overview, a top-down plan and an inside view
 - a measuring tool: click two points to get the distance between them
 - an oak herringbone floor, drawn in the browser by `docs/floor.js` (600 × 120 mm planks, spines parallel to the window wall)
+- furniture: sofa, Persian rug, glass coffee table, leather armchair, and a standing desk with speakers. Sizes and positions are in [`dimensions.md`](dimensions.md#furniture-in-the-model). The rug's pattern is drawn by `docs/rug.js`.
 
 ## Putting it online with Vercel
 
@@ -47,8 +48,8 @@ Things to know:
 
 ## Updating the model
 
-1. Change the parameters in `Korter 32.sc` in SolidCraft. Note the new value in `dimensions.md`.
-2. Export to glTF (`file.export`, format `glb`), replacing `Korter 32.glb`.
+1. Change the parameters in `Korter 32.sc` in SolidCraft. Note the new value in `dimensions.md`. Furniture moves with `SofaX`, `SofaY`, `RugX`, `RugY`, `TableX`, `TableY`, `ChairX`, `ChairY`, `ChairA`, `DeskY` and `DeskH`.
+2. Export to glTF (`file.export`, format `glb`, `chord: 2`), replacing `Korter 32.glb`. The 2 mm chord tolerance keeps the file about 0.4 MB. The default is several times larger.
 3. Rebuild `docs/model.js` from the new `.glb`. It is `window.KORTER32_GLB="<base64 of the .glb>";`.
 
 The herringbone in `Korter 32.sc` is a decal (an image on the floor's top face). It shows in SolidCraft's viewport but not in its renders or the `.glb`. If the room size changes, update the floor plane size in `docs/index.html` too.

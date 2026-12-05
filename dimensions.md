@@ -84,6 +84,22 @@ The bathroom's top wall is 115 thick (2510 − 2395). Other interior walls are a
 - Floor: oak herringbone, 600 × 120 planks laid at 45°, with the spines parallel to the window wall. It is only a picture: a decal in SolidCraft and a drawn texture in the web viewer. The shower room keeps its tiles.
 - There are no wall cabinets, radiators or sockets in the model.
 
+## Furniture in the model
+
+Each piece is its own component in `Korter 32.sc`. To move a piece, change its position parameters.
+
+| Piece | Size (mm) | Source | Position | Params |
+|---|---|---|---|---|
+| Sofa NOGARO 3-seater, rust velvet (Kiara 858) | 2280 × 1000 × 720; seat 440 high, 650 deep | [rug.ee](https://www.rug.ee/ee/diivan-nogaro-3-ne-kiara-858-40725) | centre x 3150, back edge y 3150, facing the windows | `SofaX`, `SofaY` |
+| Persian wool rug | 3080 × 2170 × 10 | [vanacool.ee](https://vanacool.ee/vaibad/vaip-parsia-2/) | centre 3150, 4505: under the front of the sofa and the table | `RugX`, `RugY` |
+| IKEA glass coffee table, kidney-shaped, 1980s | 1030 × 810 × 440 | [vanacool.ee](https://vanacool.ee/lauad/diivanilaud-ikea-2/) | centre 3150, 4905: 350 in front of the sofa, 560 from the window wall | `TableX`, `TableY` |
+| Leather swivel armchair, 1970s–80s | 780 wide; back 910, seat 460 high; about 830 deep reclined | [vanacool.ee](https://vanacool.ee/pehme_moobel/tugitool-nahk-4/) | swivel at 640, 5250 (corner by the left window), turned 15° toward the sofa | `ChairX`, `ChairY`, `ChairA` |
+| Standing desk | 800 × 1600 top, 740 high (lowered) | assumed | against the left wall, y 2850–4450 | `DeskY`, `DeskH` |
+| Two speakers on the desk | 240 × 170 × 280 each, turned in 15° | assumed | ends of the desk | follow `DeskY`, `DeskH` |
+
+- The shop pages give the armchair's depth as 54 cm, which is probably the seat. The model's chair is about 83 cm deep with the back reclined.
+- The rug's pattern in the web viewer is drawn to look like the photo: red field, navy-and-ivory medallion, light-blue corners. In SolidCraft the rug is plain red.
+
 ## To measure on site
 
 Measure walls at floor level, wall to wall (ignore skirting boards).

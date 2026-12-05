@@ -67,6 +67,10 @@ tfoot td{font-weight:600;border-bottom:0}
 ul{margin:0;padding-left:18px}
 li{margin:0 0 9px}
 li b{font-weight:600}
+.furn{margin-top:32px}
+.furn td:first-child{font-weight:500;padding-right:16px}
+.furn td:nth-child(2){color:var(--mute);padding-right:16px;font-variant-numeric:tabular-nums}
+.furn a{color:var(--blue);text-underline-offset:2px}
 .foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin:28px 0 0}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>:last-child{grid-column:1/-1}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.stage{height:min(62svh,520px);border-radius:10px}.seg button{padding:0 11px;font-size:14px}.lab{font-size:13px;padding:3px 6px}.fits td:first-child{white-space:normal}}
@@ -144,6 +148,19 @@ li b{font-weight:600}
    </ul>
   </div>
  </div>
+ <div class="wrap furn">
+  <h2>Furniture in the model</h2>
+  <table>
+   <thead><tr><th>Piece</th><th>Size</th><th>Where it stands</th></tr></thead>
+   <tbody>
+    <tr><td><a href="https://www.rug.ee/ee/diivan-nogaro-3-ne-kiara-858-40725">Sofa NOGARO, 3-seater</a>, rust velvet</td><td>228 × 100 cm, 72 cm high</td><td>Middle of the living room, facing the windows</td></tr>
+    <tr><td><a href="https://vanacool.ee/vaibad/vaip-parsia-2/">Persian wool rug</a></td><td>308 × 217 cm</td><td>Under the front of the sofa and the coffee table</td></tr>
+    <tr><td><a href="https://vanacool.ee/lauad/diivanilaud-ikea-2/">IKEA glass coffee table</a>, 1980s, kidney-shaped</td><td>103 × 81 cm, 44 cm high</td><td>35 cm in front of the sofa</td></tr>
+    <tr><td><a href="https://vanacool.ee/pehme_moobel/tugitool-nahk-4/">Leather swivel armchair</a>, 1970s–80s</td><td>78 cm wide, back 91 cm high</td><td>Corner by the left window, turned toward the sofa</td></tr>
+    <tr><td>Standing desk with two speakers</td><td>160 × 80 cm, shown lowered at 74 cm (sizes assumed)</td><td>Left wall, opposite the kitchen</td></tr>
+   </tbody>
+  </table>
+ </div>
  <div class="wrap"><p class="foot">Built from the sales floor plan in December 2026. Sizes printed on the plan are used as they are; the rest are read off the drawing and may be a few centimetres out, so measure before buying furniture.</p></div>
 </section>
 </main>
@@ -152,6 +169,7 @@ li b{font-weight:600}
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="model.js"></script>
 <script src="floor.js"></script>
+<script src="rug.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -357,6 +375,23 @@ const start = () => {
       meshes.push(o);
     });
     scene.add(gltf.scene);
+    // The rug's pattern, laid just above the rug wherever the model puts it
+    const rug = gltf.scene.getObjectByName('Rug');
+    if (rug && window.makeRug) {
+      gltf.scene.updateMatrixWorld(true); // the file's root turns mm/Z-up into m/Y-up
+      const box = new THREE.Box3().setFromObject(rug);
+      const sx = box.max.x - box.min.x, sz = box.max.z - box.min.z;
+      const tex = new THREE.CanvasTexture(makeRug(Math.max(sx, sz) * 1000, Math.min(sx, sz) * 1000, 2048));
+      tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      const top = new THREE.Mesh(new THREE.PlaneGeometry(Math.max(sx, sz), Math.min(sx, sz)),
+        new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, metalness: 0 }));
+      top.rotation.x = -Math.PI / 2;
+      if (sz > sx) top.rotation.z = Math.PI / 2;
+      top.position.set((box.min.x + box.max.x) / 2, box.max.y + 0.0006, (box.min.z + box.max.z) / 2);
+      top.receiveShadow = true;
+      scene.add(top);
+    }
     statusEl.classList.add('hide');
   }, () => fail('The model could not be read.'));
 
