@@ -8,7 +8,8 @@ A 3D model of a 36.4 m² apartment, made to plan furniture before moving in. The
 
 | Path | What it is |
 |---|---|
-| [`docs/`](docs/) | The 3D viewer web page. Open `docs/index.html` in a browser, or serve it with GitHub Pages. |
+| [`docs/`](docs/) | The 3D viewer web page. Open `docs/index.html` in a browser, or deploy it with Vercel (below). |
+| [`vercel.json`](vercel.json), [`vercel-build.sh`](vercel-build.sh) | Vercel settings: publish `docs/` as the website. |
 | [`Korter 32.sc`](Korter%2032.sc) | The source model in SolidCraft. Room sizes are named parameters, such as `W`, `Dl` and `Hc`. |
 | [`Korter 32.glb`](Korter%2032.glb) | The same model as binary glTF, which most 3D viewers open. |
 | [`dimensions.md`](dimensions.md) | Every size in the model: whether it was printed on the plan, scaled off it or assumed, plus what still needs measuring on site. |
@@ -23,7 +24,27 @@ The page in `docs/` loads three.js from jsDelivr. The model is embedded in `docs
 - a measuring tool: click two points to get the distance between them
 - an oak herringbone floor, drawn in the browser by `docs/floor.js` (600 × 120 mm planks, spines parallel to the window wall)
 
-To put it online, enable GitHub Pages for this repository from the `main` branch, `/docs` folder.
+## Putting it online with Vercel
+
+The repository is set up for Vercel, with no settings to change in the dashboard:
+
+1. Sign in at [vercel.com](https://vercel.com) with GitHub.
+2. Choose **Add New → Project**, then import `relm-pafer/kehra-32`. If it isn't listed, allow Vercel's GitHub app to see the repository.
+3. Leave the settings as they are and choose **Deploy**. `vercel.json` sets the framework to "Other" and the output to `dist`.
+4. Share the address Vercel gives you, such as `https://kehra-32.vercel.app`.
+
+After that, every push to `main` updates the site, and pushes to other branches get their own preview addresses.
+
+What the build does (`vercel-build.sh`):
+
+- copies `docs/` to `dist/`
+- turns the link-preview image `og.png` into a full URL on the production domain, which WhatsApp, Messenger and similar apps need to show the picture
+
+Things to know:
+
+- The page has `noindex`, so it stays out of search results and is reached only through the link. Delete that `<meta name="robots">` line in `docs/index.html` if you want it findable.
+- To test the build locally in Git Bash, run `sh vercel-build.sh` and open `dist/index.html`.
+- GitHub Pages also still works: serve the `main` branch, `/docs` folder.
 
 ## Updating the model
 

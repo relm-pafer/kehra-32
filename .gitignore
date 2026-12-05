@@ -1,6 +1,10 @@
 # The developer's sales floor plans stay local (not ours to publish)
 floor-plan*.png
 
+# Vercel build output and local project link
+dist/
+.vercel/
+
 # SolidCraft lock files while a design is open
 .~*.lock
 
