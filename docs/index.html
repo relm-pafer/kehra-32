@@ -21,7 +21,7 @@
 <style>
 /* VOICE everyday: a calm apartment sheet to share with family before furnishing
    IDEA the architect's sales floor-plan sheet: blue room lettering, a room schedule, a tape measure
-   PICTURE the live 3D model, wide, room names pinned on it, with a click-to-measure tape
+   PICTURE the live 3D model, wide, with a click-to-measure tape
    COLOUR white paper, ink #16181b, plan blue #2337d6, oak floor from the model, tape red #e03a2f
    TYPE Barlow Semi Condensed 600 for titles and labels, Barlow for text
    LAYOUT title left with view buttons right, model full width below, schedule and notes in three columns; phone stacks */
@@ -50,7 +50,6 @@ h2{font-size:22px;margin-bottom:10px}
 .stage.measuring canvas{cursor:crosshair}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lab{position:absolute;left:0;top:0;text-align:center;font:600 15px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--blue);background:color-mix(in srgb,var(--chip) 84%,transparent);padding:4px 8px;border-radius:6px;white-space:nowrap;will-change:transform}
-.lab small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:var(--mute)}
 .lab.tape{color:#fff;background:var(--red);font-size:16px}
 .hide{display:none!important}
 .status{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:17px;text-align:center;padding:16px}
@@ -70,7 +69,7 @@ li{margin:0 0 9px}
 li b{font-weight:600}
 .foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin:28px 0 0}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>:last-child{grid-column:1/-1}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.stage{height:min(62svh,520px);border-radius:10px}.seg button{padding:0 11px;font-size:14px}.lab{font-size:13px;padding:3px 6px}.lab small{font-size:12px}.fits td:first-child{white-space:normal}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.stage{height:min(62svh,520px);border-radius:10px}.seg button{padding:0 11px;font-size:14px}.lab{font-size:13px;padding:3px 6px}.fits td:first-child{white-space:normal}}
 </style>
 </head>
 <body>
@@ -87,7 +86,6 @@ li b{font-weight:600}
     <button type="button" id="vInside" data-view="inside" aria-pressed="false">Inside</button>
    </div>
    <div class="seg" role="group" aria-label="Tools">
-    <button type="button" id="bLabels" aria-pressed="true">Room names</button>
     <button type="button" id="bMeasure" aria-pressed="false">Measure</button>
    </div>
   </div>
@@ -279,29 +277,7 @@ const start = () => {
   };
   for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => setView(b.dataset.view));
 
-  // Room names pinned in the model
-  const rooms = [
-    ['Kitchen and living room', '22.5 m²', 2900, 4300],
-    ['Bed nook', '5.7 m²', 3056, 1250],
-    ['Shower and WC', '5.0 m²', 5150, 1250],
-    ['Hall', '3.5 m²', 1250, 1200],
-    ['Balcony', '6.0 m²', 3204, 6745]
-  ];
-  const labs = rooms.map(([name, area, x, y]) => {
-    const el = document.createElement('div');
-    el.className = 'lab';
-    const t = document.createElement('span'); t.textContent = name;
-    const s = document.createElement('small'); s.textContent = area;
-    el.append(t, s);
-    labelsEl.append(el);
-    return { el, p: P(x, y, 1000) };
-  });
-  let showLabels = true;
-  $('bLabels').addEventListener('click', () => {
-    showLabels = !showLabels;
-    $('bLabels').setAttribute('aria-pressed', String(showLabels));
-    labs.forEach(l => l.el.classList.toggle('hide', !showLabels));
-  });
+  // Pins an HTML label to a point in the model (used for the tape measure's reading)
   const tmp = new THREE.Vector3();
   const place = (el, p) => {
     tmp.copy(p).applyMatrix4(cam.matrixWorldInverse);
@@ -401,7 +377,6 @@ const start = () => {
       ctl.update();
     }
     renderer.render(scene, cam);
-    labs.forEach(l => place(l.el, l.p));
     if (pts.length === 2) place(tapeLab, tapeMid);
     requestAnimationFrame(tick);
   };

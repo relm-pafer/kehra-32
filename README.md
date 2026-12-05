@@ -20,7 +20,6 @@ A 3D model of a 36.4 m² apartment, made to plan furniture before moving in. The
 The page in `docs/` loads three.js from jsDelivr. The model is embedded in `docs/model.js` as base64 so the page also works when opened straight from disk. It offers:
 
 - a 3D overview, a top-down plan and an inside view
-- room names with areas
 - a measuring tool: click two points to get the distance between them
 - an oak herringbone floor, drawn in the browser by `docs/floor.js` (600 × 120 mm planks, spines parallel to the window wall)
 
