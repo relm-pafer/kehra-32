@@ -1,0 +1,106 @@
+# Korter 32 – Kehra Põhja tn 1
+
+The source of truth for the 3D model ([Korter 32.sc](Korter%2032.sc)). When a measurement changes, change it here, then change the matching parameter in the model. The **Param** column gives the parameter name.
+
+- Plans:
+  - [floor-plan-full.png](floor-plan-full.png): the whole apartment, about 1 px = 13.6 mm
+  - [floor-plan.png](floor-plan.png): closer crop, about 1 px = 10 mm
+  - The two plan images are kept locally and are not in the GitHub repository.
+- Total on plan: **36.4 m²** (the room areas add up to 36.7 m²)
+- **Printed** = number on the plan. **≈ Scaled** = measured off the drawing, so treat it as approximate. **Assumed** = not on the plan at all.
+- **Probably the top floor:** the stairwell outside the door has a roof hatch ("Katuseluuk", 1200×1200).
+- **Neighbours on both sides:** the left and right walls are shared. The only outside wall is the balcony side.
+
+## Model coordinates
+
+- Origin = the inside corner of the hall, where the left wall meets the stairwell wall.
+- X runs left → right (looking at the plan), Y runs from the entrance toward the balcony, Z is up.
+- Z = 0 is the finished floor. All sizes are in mm.
+
+```
++--------------------- balcony 988 deep ---------------------+
+|   928   | window 1800 |  1000  | window 1800 |   880   |kit.|
+|                                                       |chen|
+|              Kitchen / living  6408 × 3361            |run |
++--------+---------------+-------------------------------+----+
+| ward-  |               |  Bed nook        | Shower / WC      |
+| robe   |  Hall 1109    |  2294 × 2510     | 2105 × 2395      |
+| 700    |               |  (open)          |                  |
++--------+--[door 1000]--+------------------+------------------+
+                   stairwell
+```
+
+## Rooms
+
+| Room | On plan | Area | Size (mm) | Source | Param |
+|---|---|---|---|---|---|
+| Kitchen / living | 32-2 Köök/elutuba | 22.5 m² | 6408 wide × 3361 deep | depth printed; width = 700 + 1109 + 100 + 2294 + 100 + 2105 | `W` (derived), `Dl` |
+| Bed nook | 32-3 Voodinurk | 5.7 m² | 2294 × 2510, open to the living room | printed | `Nw`, `Nd` |
+| Shower / WC | 32-4 Dušš/WC | 5.0 m² | 2105 × 2395 | printed | `Bw`, `Bd` |
+| Hall | 32-1 Esik | 3.5 m² | 1809 wide (700 wardrobe + 1109 clear) × 2510; open to the living room | printed | `WardD`, `HallClear` |
+| Balcony | – | 6.0 m² | ≈ 5900 wide × 988 deep, rectangular | depth printed | `BalD` |
+
+The bathroom's top wall is 115 thick (2510 − 2395). Other interior walls are assumed 100 (`t`).
+
+## Openings
+
+| Opening | Size (mm) | Position | Source | Param |
+|---|---|---|---|---|
+| Entrance door (EI30 fire-rated) | 1000 wide | stairwell wall, 110 from the bed-nook wall, so it starts right at the wardrobe front; drawn opening outward | printed | `EntW`, `EntOff` |
+| Bathroom door | 800 wide | 295 from the bathroom's left wall; opens out into the living room, hinge on the left | printed | `BdW`, `BdOff` |
+| Left window (A-2) | ≈ 1800 wide | starts ≈ 928 from the left wall | scaled (two plans agree within ~50) | `WinW`, `WinPier`, `WinR` |
+| Right window (A-2) | ≈ 1800 wide | 1000 of wall between the windows; ends ≈ 880 from the right wall | scaled | `WinW`, `WinPier`, `WinR` |
+| Window sill height | **0 (assumed floor-length)** | – | assumed | `WinSill` |
+| Window top height | 2300 | – | assumed | `WinTop` |
+| Door height | 2100 | – | assumed | `DoorH` |
+
+## Fixed items shown on the plan (and in the model)
+
+| Item | Size (mm) | Position | Source |
+|---|---|---|---|
+| Hall wardrobe | 700 deep × ≈ 2000 long | left wall, from the entrance wall | depth printed, length scaled (`WardL`) |
+| Kitchen run | 600 deep × 3361 long × 900 high | right wall, from the bathroom wall to the window wall | scaled (`KitD`) |
+| Sink | ≈ 400 bowl in a ≈ 1000 sink unit | window end of the kitchen run | scaled |
+| Hob | 60 cm | centred ≈ 1590 from the window wall | scaled |
+| Fridge | 600 cell | ≈ 2250–2870 from the window wall; tall or under-counter is unknown | scaled |
+| Pipe shaft | ≈ 350 × 950 | top-right corner of the bathroom | scaled |
+| Toilet | ≈ 560 × 360 | in front of the shaft | scaled |
+| Vanity with basin | ≈ 600 × 900 | left bathroom wall, ≈ 790–1690 from the stairwell wall | scaled |
+| Washing machine "PM" | 600 × 600 | bottom-left corner of the bathroom | scaled |
+| Shower | ≈ 800 × 800 | bottom-right corner of the bathroom | scaled |
+| Balcony side walls | 1488 (left), 488 (right) | the left one sticks out 500 past the railing | printed (`FinL`, `FinR`) |
+
+**Ceiling lines, unknown:**
+- A purple line runs ≈ 0.7 m into the room from the middle of the window wall.
+- A dashed line crosses the room ≈ 1.0 m from the windows.
+- Either could be a beam, a duct or a lowered ceiling. Neither is in the model.
+
+## Assumptions in the model
+
+- Ceiling height **2600** (`Hc`).
+- Both windows reach the floor (`WinSill` = 0).
+- The shared and stairwell walls are drawn 200 thick and the window wall 380. These only affect how the model looks, not the inside sizes.
+- No ceiling, so you can look in from above.
+- There are no wall cabinets, radiators or sockets in the model.
+
+## To measure on site
+
+Measure walls at floor level, wall to wall (ignore skirting boards).
+
+| Item | Plan / model value | Measured |
+|---|---|---|
+| Living room width, left wall to right wall | 6408 | |
+| Living room depth, window wall to bathroom wall | 3361 | |
+| Ceiling height (living, nook, hall, bathroom); any slope (top floor) | 2600 assumed | |
+| Beam, duct or lowered ceiling where the purple and dashed lines are | ? | |
+| Left window: width, height, sill height, distance from left wall | 1800 / 928 | |
+| Right window: width, height, sill height, distance from right wall | 1800 / 880 | |
+| Which window is the balcony door, and which way it opens | ? | |
+| Window sill depth; do the windows open inward | ? | |
+| Radiators: position, width, height, depth | not shown | |
+| Hall wardrobe: depth, length, height; is it included? | 700 × 2000 | |
+| Kitchen: run length, counter height, wall cabinets, appliances included, fridge tall or under-counter | 3361, 900 | |
+| Bathroom: shaft box size, shower size, vanity size | 350×950 / 800 / 600×900 | |
+| Interior wall thickness | 100 | |
+| Sockets, switches, ceiling lights, TV / internet points (mark on a printout) | not shown | |
+| Balcony: depth and width | 988 / ≈ 5900 | |

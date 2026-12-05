@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korter 32 model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+/* VOICE everyday: a calm apartment sheet to share with family before furnishing
+   IDEA the architect's sales floor-plan sheet: blue room lettering, a room schedule, a tape measure
+   PICTURE the live 3D model, wide, room names pinned on it, with a click-to-measure tape
+   COLOUR white paper, ink #16181b, plan blue #2337d6, oak floor from the model, tape red #e03a2f
+   TYPE Barlow Semi Condensed 600 for titles and labels, Barlow for text
+   LAYOUT title left with view buttons right, model full width below, schedule and notes in three columns; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#ecebe7);--mute:light-dark(#5b5f66,#a4a8ae);--line:light-dark(#e2dfd8,#2c3035);--stage:light-dark(#f1eee8,#1b1e22);--blue:light-dark(#2337d6,#93a3ff);--chip:light-dark(#ffffff,#24282d);--red:#e03a2f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding-bottom:18px}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px);color:var(--blue)}
+h2{font-size:22px;margin-bottom:10px}
+.lede{margin:10px 0 0;max-width:62ch;color:var(--mute)}
+.lede b{color:var(--ink);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;background:var(--chip);padding:3px}
+.seg button{font:500 15px/1 Barlow,sans-serif;color:var(--ink);background:none;border:0;border-radius:7px;min-height:42px;padding:0 14px;cursor:pointer}
+.seg button:hover{background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stage{position:relative;height:clamp(420px,66vh,760px);background:var(--stage);border-radius:14px;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage.measuring canvas{cursor:crosshair}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;text-align:center;font:600 15px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--blue);background:color-mix(in srgb,var(--chip) 84%,transparent);padding:4px 8px;border-radius:6px;white-space:nowrap;will-change:transform}
+.lab small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:var(--mute)}
+.lab.tape{color:#fff;background:var(--red);font-size:16px}
+.hide{display:none!important}
+.status{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:17px;text-align:center;padding:16px}
+.hint{position:absolute;left:12px;right:12px;bottom:12px;display:flex;pointer-events:none}
+.hint span{background:var(--chip);color:var(--mute);font-size:14px;line-height:1.35;padding:7px 11px;border-radius:8px;border:1px solid var(--line)}
+.hint span.on{color:var(--ink);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:12px}
+tfoot td{font-weight:600;border-bottom:0}
+.fits td:first-child{padding-right:14px;white-space:nowrap;font-weight:500}
+.fits td:last-child{color:var(--mute)}
+ul{margin:0;padding-left:18px}
+li{margin:0 0 9px}
+li b{font-weight:600}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin:28px 0 0}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>:last-child{grid-column:1/-1}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.stage{height:min(62svh,520px);border-radius:10px}.seg button{padding:0 11px;font-size:14px}.lab{font-size:13px;padding:3px 6px}.lab small{font-size:12px}.fits td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+ <div class="wrap head">
+  <div>
+   <h1>Korter 32, Kehra Põhja tn 1</h1>
+   <p class="lede"><b>36.4 m²</b> with an open kitchen and living room, a bed nook, a shower room, a hall with a wardrobe and a 6 m² balcony. Drag the model to look around.</p>
+  </div>
+  <div class="tools">
+   <div class="seg" role="group" aria-label="Camera">
+    <button type="button" id="vOverview" data-view="overview" aria-pressed="true">3D</button>
+    <button type="button" id="vPlan" data-view="plan" aria-pressed="false">From above</button>
+    <button type="button" id="vInside" data-view="inside" aria-pressed="false">Inside</button>
+   </div>
+   <div class="seg" role="group" aria-label="Tools">
+    <button type="button" id="bLabels" aria-pressed="true">Room names</button>
+    <button type="button" id="bMeasure" aria-pressed="false">Measure</button>
+   </div>
+  </div>
+ </div>
+</header>
+<main>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="stage" id="stage">
+   <canvas id="cv" aria-label="3D model of the apartment"></canvas>
+   <div id="labels"></div>
+   <div class="status" id="status">Loading the 3D viewer…</div>
+   <div class="hint"><span id="hint">Drag to turn, scroll or pinch to zoom, right-drag to move</span></div>
+  </div>
+ </div>
+</section>
+<section class="band" style="padding-top:8px">
+ <div class="wrap grid">
+  <div>
+   <h2>Rooms</h2>
+   <table>
+    <thead><tr><th>Room</th><th class="n">Area</th><th class="n">Size</th></tr></thead>
+    <tbody>
+     <tr><td>Kitchen and living room</td><td class="n">22.5 m²</td><td class="n">6.41 × 3.36 m</td></tr>
+     <tr><td>Bed nook</td><td class="n">5.7 m²</td><td class="n">2.29 × 2.51 m</td></tr>
+     <tr><td>Shower and WC</td><td class="n">5.0 m²</td><td class="n">2.11 × 2.40 m</td></tr>
+     <tr><td>Hall, with wardrobe</td><td class="n">3.5 m²</td><td class="n">1.81 × 2.51 m</td></tr>
+     <tr><td>Balcony</td><td class="n">6.0 m²</td><td class="n">5.9 × 0.99 m</td></tr>
+    </tbody>
+    <tfoot><tr><td>Floor area</td><td class="n">36.4 m²</td><td class="n"></td></tr></tfoot>
+   </table>
+  </div>
+  <div>
+   <h2>Doors, windows and fittings</h2>
+   <table class="fits">
+    <tbody>
+     <tr><td>Windows</td><td>Two, 1.80 m wide each, 1.00 m apart</td></tr>
+     <tr><td>Entrance door</td><td>1.00 m, opens out to the stairwell</td></tr>
+     <tr><td>Bathroom door</td><td>0.80 m, opens into the living room (red on the floor)</td></tr>
+     <tr><td>Kitchen</td><td>3.36 m along the right wall, 60 cm deep</td></tr>
+     <tr><td>Wardrobe</td><td>70 cm deep, about 2.0 m long</td></tr>
+     <tr><td>Shower</td><td>About 80 × 80 cm</td></tr>
+     <tr><td>Washing machine</td><td>Space for 60 × 60 cm in the shower room</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div>
+   <h2>Still to measure</h2>
+   <ul>
+    <li><b>Ceiling height.</b> The model uses 2.6 m.</li>
+    <li><b>Window sills.</b> The model shows both windows reaching the floor; one of them is the balcony door.</li>
+    <li><b>A possible beam</b> or lowered ceiling about 1 m from the windows, dashed on the plan.</li>
+    <li><b>The fridge,</b> tall or under the counter.</li>
+    <li><b>Radiators, sockets and lights,</b> which the plan does not show.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="wrap"><p class="foot">Built from the sales floor plan in December 2026. Sizes printed on the plan are used as they are; the rest are read off the drawing and may be a few centimetres out, so measure before buying furniture.</p></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="model.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const stage = $('stage'), cv = $('cv'), statusEl = $('status'), labelsEl = $('labels'), hintEl = $('hint');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fail = msg => { statusEl.textContent = msg; statusEl.classList.remove('hide'); };
+
+const start = () => {
+  // Plan coordinates in mm (x right, y toward the balcony, h up) to scene metres (glTF: Y up)
+  const P = (x, y, h) => new THREE.Vector3(x / 1000, (h || 0) / 1000, -y / 1000);
+
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xc9bba8, 0.8));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.8);
+  sun.position.copy(P(7500, 9000, 14000));
+  sun.target.position.copy(P(3200, 3600, 0));
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  const sc = sun.shadow.camera;
+  sc.left = -7; sc.right = 7; sc.top = 7; sc.bottom = -7; sc.near = 1; sc.far = 40;
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.02;
+  scene.add(sun, sun.target);
+
+  const persp = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+  const ortho = new THREE.OrthographicCamera(-5, 5, 5, -5, 0.1, 200);
+  ortho.up.set(0, 0, -1); // top view with the balcony at the top of the screen
+  const cp = new THREE.OrbitControls(persp, cv);
+  const co = new THREE.OrbitControls(ortho, cv);
+  cp.enableDamping = co.enableDamping = true;
+  cp.dampingFactor = co.dampingFactor = 0.08;
+  cp.maxPolarAngle = Math.PI * 0.495;
+  co.enableRotate = false;
+  co.screenSpacePanning = true;
+  co.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+  co.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN };
+  co.minZoom = 0.6; co.maxZoom = 6;
+  co.enabled = false;
+
+  const planC = P(3204, 3770, 0);
+  const views = {
+    overview: { pos: P(-1730, -4235, 8330), tgt: P(3204, 3500, 0), fov: 40, min: 2, max: 40,
+      hint: 'Drag to turn, scroll or pinch to zoom, right-drag to move' },
+    inside: { pos: P(500, 2600, 1600), tgt: P(1378, 3079, 1450), fov: 62, min: 0.2, max: 6,
+      hint: 'Drag to look around, scroll to step back, right-drag to move' },
+    plan: { ortho: true, hint: 'Drag to move, scroll or pinch to zoom' }
+  };
+  let cam = persp, ctl = cp, view = 'overview', anim = null;
+  let W = 1, H = 1;
+  const aspect = () => W / H;
+
+  const fitOrtho = () => {
+    const a = aspect(), hh = Math.max(4.3, 3.7 / a);
+    ortho.left = -hh * a; ortho.right = hh * a; ortho.top = hh; ortho.bottom = -hh;
+    ortho.updateProjectionMatrix();
+  };
+  const resize = () => {
+    W = stage.clientWidth || 1; H = stage.clientHeight || 1;
+    renderer.setSize(W, H, false);
+    persp.aspect = W / H;
+    persp.updateProjectionMatrix();
+    fitOrtho();
+  };
+  const ro = new ResizeObserver(resize);
+  ro.observe(stage);
+  resize();
+
+  let measuring = false;
+  const restHint = () => { hintEl.textContent = measuring ? 'Click a point on the floor or a wall, then a second point.' : views[view].hint; };
+
+  const setView = (v, instant) => {
+    view = v;
+    for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === v));
+    restHint();
+    const cfg = views[v];
+    if (cfg.ortho) {
+      anim = null; cam = ortho; ctl = co; cp.enabled = false; co.enabled = true;
+      co.target.copy(planC);
+      ortho.position.copy(planC).add(new THREE.Vector3(0, 30, 0));
+      ortho.zoom = 1; fitOrtho(); co.update();
+      return;
+    }
+    const k = v === 'overview' ? Math.max(1, 1.2 / aspect()) : 1;
+    const toTgt = cfg.tgt.clone();
+    const toPos = cfg.tgt.clone().add(cfg.pos.clone().sub(cfg.tgt).multiplyScalar(k));
+    const wasOrtho = cam === ortho;
+    cam = persp; ctl = cp; co.enabled = false;
+    if (instant || reduce || wasOrtho) {
+      persp.position.copy(toPos); cp.target.copy(toTgt);
+      persp.fov = cfg.fov; persp.updateProjectionMatrix();
+      cp.minDistance = cfg.min; cp.maxDistance = cfg.max;
+      cp.enabled = true; cp.update(); anim = null;
+      return;
+    }
+    cp.enabled = false;
+    cp.minDistance = 0; cp.maxDistance = Infinity;
+    anim = { t0: performance.now(), fromPos: persp.position.clone(), fromTgt: cp.target.clone(), fromFov: persp.fov, toPos, toTgt, toFov: cfg.fov };
+  };
+  for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => setView(b.dataset.view));
+
+  // Room names pinned in the model
+  const rooms = [
+    ['Kitchen and living room', '22.5 m²', 2900, 4300],
+    ['Bed nook', '5.7 m²', 3056, 1250],
+    ['Shower and WC', '5.0 m²', 5150, 1250],
+    ['Hall', '3.5 m²', 1250, 1200],
+    ['Balcony', '6.0 m²', 3204, 6745]
+  ];
+  const labs = rooms.map(([name, area, x, y]) => {
+    const el = document.createElement('div');
+    el.className = 'lab';
+    const t = document.createElement('span'); t.textContent = name;
+    const s = document.createElement('small'); s.textContent = area;
+    el.append(t, s);
+    labelsEl.append(el);
+    return { el, p: P(x, y, 1000) };
+  });
+  let showLabels = true;
+  $('bLabels').addEventListener('click', () => {
+    showLabels = !showLabels;
+    $('bLabels').setAttribute('aria-pressed', String(showLabels));
+    labs.forEach(l => l.el.classList.toggle('hide', !showLabels));
+  });
+  const tmp = new THREE.Vector3();
+  const place = (el, p) => {
+    tmp.copy(p).applyMatrix4(cam.matrixWorldInverse);
+    let vis = cam.isOrthographicCamera || tmp.z < -0.05;
+    if (vis) {
+      tmp.copy(p).project(cam);
+      vis = Math.abs(tmp.x) < 1.15 && Math.abs(tmp.y) < 1.15;
+    }
+    el.style.visibility = vis ? 'visible' : 'hidden';
+    if (vis) el.style.transform = `translate(${((tmp.x + 1) / 2 * W).toFixed(1)}px,${((1 - tmp.y) / 2 * H).toFixed(1)}px) translate(-50%,-50%)`;
+  };
+
+  // Tape measure: click two points, read the level distance between them
+  const meshes = [];
+  let pts = [], tapeObjs = [];
+  const tapeMid = new THREE.Vector3();
+  const tapeLab = document.createElement('div');
+  tapeLab.className = 'lab tape hide';
+  labelsEl.append(tapeLab);
+  const red = new THREE.MeshBasicMaterial({ color: 0xe03a2f, depthTest: false });
+  const dotGeo = new THREE.SphereGeometry(0.045, 16, 12);
+  const fmt = d => d >= 1 ? `${d.toFixed(2)} m` : `${Math.round(d * 100)} cm`;
+  const clearTape = () => { tapeObjs.forEach(o => scene.remove(o)); tapeObjs = []; pts = []; tapeLab.classList.add('hide'); };
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let down = null;
+  cv.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  cv.addEventListener('pointerup', e => {
+    if (!measuring || !down || !meshes.length) return;
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+    const r = cv.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    const hit = ray.intersectObjects(meshes, false)[0];
+    if (!hit) return;
+    if (pts.length === 2) clearTape();
+    const p = hit.point.clone();
+    pts.push(p);
+    const dot = new THREE.Mesh(dotGeo, red);
+    dot.position.copy(p); dot.renderOrder = 10;
+    scene.add(dot); tapeObjs.push(dot);
+    if (pts.length === 2) {
+      const len = pts[0].distanceTo(pts[1]);
+      tapeMid.copy(pts[0]).add(pts[1]).multiplyScalar(0.5);
+      const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, len, 8), red);
+      bar.position.copy(tapeMid); bar.renderOrder = 10;
+      bar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pts[1].clone().sub(pts[0]).normalize());
+      scene.add(bar); tapeObjs.push(bar);
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].z - pts[1].z);
+      tapeLab.textContent = fmt(d);
+      tapeLab.classList.remove('hide');
+      hintEl.textContent = `${fmt(d)} apart, measured level. Click again to start a new measurement.`;
+    } else {
+      hintEl.textContent = 'Now click the second point.';
+    }
+  });
+  $('bMeasure').addEventListener('click', () => {
+    measuring = !measuring;
+    $('bMeasure').setAttribute('aria-pressed', String(measuring));
+    stage.classList.toggle('measuring', measuring);
+    hintEl.classList.toggle('on', measuring);
+    if (!measuring) clearTape();
+    restHint();
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && pts.length) { clearTape(); restHint(); } });
+
+  // The model: binary glTF embedded in model.js
+  const bin = atob(window.KORTER32_GLB);
+  const buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(buf.buffer, '', gltf => {
+    gltf.scene.traverse(o => {
+      if (!o.isMesh) return;
+      const clear = o.material.transparent || o.material.opacity < 1;
+      if (clear) o.material.depthWrite = false;
+      o.castShadow = !clear;
+      o.receiveShadow = true;
+      meshes.push(o);
+    });
+    scene.add(gltf.scene);
+    statusEl.classList.add('hide');
+  }, () => fail('The model could not be read.'));
+
+  const tick = now => {
+    if (anim) {
+      const t = Math.min(1, (now - anim.t0) / 700), e = 1 - (1 - t) ** 3;
+      persp.position.lerpVectors(anim.fromPos, anim.toPos, e);
+      cp.target.lerpVectors(anim.fromTgt, anim.toTgt, e);
+      persp.fov = anim.fromFov + (anim.toFov - anim.fromFov) * e;
+      persp.updateProjectionMatrix();
+      persp.lookAt(cp.target);
+      if (t === 1) {
+        const cfg = views[view];
+        cp.minDistance = cfg.min; cp.maxDistance = cfg.max;
+        anim = null; cp.enabled = true; cp.update();
+      }
+    } else {
+      ctl.update();
+    }
+    renderer.render(scene, cam);
+    labs.forEach(l => place(l.el, l.p));
+    if (pts.length === 2) place(tapeLab, tapeMid);
+    requestAnimationFrame(tick);
+  };
+  setView('overview', true);
+  requestAnimationFrame(tick);
+};
+
+if (!window.THREE || !THREE.OrbitControls || !THREE.GLTFLoader) fail('The 3D viewer could not load. Check the connection and reload the page.');
+else if (!window.KORTER32_GLB) fail('The model data is missing.');
+else {
+  try { start(); } catch (err) { fail('The 3D viewer could not start in this browser.'); console.error(err); }
+}
+}
+</script>
+</body>
+</html>

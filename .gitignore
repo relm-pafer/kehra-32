@@ -1,0 +1,10 @@
+# The developer's sales floor plans stay local (not ours to publish)
+floor-plan*.png
+
+# SolidCraft lock files while a design is open
+.~*.lock
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
