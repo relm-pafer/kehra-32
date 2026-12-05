@@ -90,14 +90,19 @@ Each piece is its own component in `Korter 32.sc`. To move a piece, change its p
 
 | Piece | Size (mm) | Source | Position | Params |
 |---|---|---|---|---|
-| Sofa NOGARO 3-seater, rust velvet (Kiara 858) | 2280 × 1000 × 720; seat 440 high, 650 deep | [rug.ee](https://www.rug.ee/ee/diivan-nogaro-3-ne-kiara-858-40725) | centre x 3150, back edge y 3150, facing the windows | `SofaX`, `SofaY` |
-| Persian wool rug | 3080 × 2170 × 10 | [vanacool.ee](https://vanacool.ee/vaibad/vaip-parsia-2/) | centre 3150, 4505: under the front of the sofa and the table | `RugX`, `RugY` |
-| IKEA glass coffee table, kidney-shaped, 1980s | 1030 × 810 × 440 | [vanacool.ee](https://vanacool.ee/lauad/diivanilaud-ikea-2/) | centre 3150, 4905: 350 in front of the sofa, 560 from the window wall | `TableX`, `TableY` |
+| Sofa NOGARO 2-seater, rust velvet (Kiara 858) | 1960 × 1000 × 720; seat 440 high, 650 deep | [rug.ee](https://www.rug.ee/ee/diivan-nogaro-2-ne-kiara-858-40724) | back edge x 4500, centre y 4000: back to the kitchen, facing the standing desk | `SofaX`, `SofaY`, `SofaW` |
+| Persian wool rug | 3080 × 2170 × 10 | [vanacool.ee](https://vanacool.ee/vaibad/vaip-parsia-2/) | centre 2715, 4150, long side toward the windows: under the front of the sofa and the table | `RugX`, `RugY` |
+| IKEA glass coffee table, kidney-shaped, 1980s | 1030 × 810 × 440 | [vanacool.ee](https://vanacool.ee/lauad/diivanilaud-ikea-2/) | centre 2755, 4000, turned to face the desk: 350 in front of the sofa | `TableX`, `TableY` |
 | Leather swivel armchair, 1970s–80s | 780 wide; back 910, seat 460 high; about 830 deep reclined | [vanacool.ee](https://vanacool.ee/pehme_moobel/tugitool-nahk-4/) | swivel at 640, 5250 (corner by the left window), turned 15° toward the sofa | `ChairX`, `ChairY`, `ChairA` |
 | Standing desk | 800 × 1600 top, 740 high (lowered) | assumed | against the left wall, y 2850–4450 | `DeskY`, `DeskH` |
 | Two speakers on the desk | 240 × 170 × 280 each, turned in 15° | assumed | ends of the desk | follow `DeskY`, `DeskH` |
+| Bed: base on a recessed plinth, mattress with a fitted sheet, duvet with a turned-down sheet, two pillows | 1800 × 2000; mattress top 550 high (base 330 including an 80 plinth, mattress 220) | assumed, 180 cm wide | bed nook: head 20 from the stairwell wall, 35 from the bathroom wall, as the developer's plan draws the bed | `BedW`, `BedL`, `BedX`, `BedY` |
+| Nightstand, mid-century style: two drawers, brass knobs, splayed teak legs | 380 × 350 × 560 | assumed, sized for the gap | between the bed and the hall wall, against the stairwell wall | `NightX`, `NightY` |
+| Table lamp, mid-century style: teak base, brass stem, mustard shade | 290 high, shade 210 across | assumed | on the nightstand | follows `NightX`, `NightY` |
 
+- Around the sofa: 1.3 m to the kitchen fronts behind it, and the open bathroom door clears its back corner by about 10 cm. The rug starts 81 cm from the desk, which leaves standing room at the desk.
 - The shop pages give the armchair's depth as 54 cm, which is probably the seat. The model's chair is about 83 cm deep with the back reclined.
+- A 180 cm bed against the bathroom wall leaves 46 cm to the hall wall, or 43 cm past the duvet. That fits a nightstand about 38 cm wide. A 160 cm bed would leave about 65 cm. `BedX` follows `BedW`, so the bed stays against the bathroom wall when its width changes.
 - The rug's pattern in the web viewer is drawn to look like the photo: red field, navy-and-ivory medallion, light-blue corners. In SolidCraft the rug is plain red.
 
 ## To measure on site

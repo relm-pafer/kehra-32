@@ -153,11 +153,14 @@ li b{font-weight:600}
   <table>
    <thead><tr><th>Piece</th><th>Size</th><th>Where it stands</th></tr></thead>
    <tbody>
-    <tr><td><a href="https://www.rug.ee/ee/diivan-nogaro-3-ne-kiara-858-40725">Sofa NOGARO, 3-seater</a>, rust velvet</td><td>228 × 100 cm, 72 cm high</td><td>Middle of the living room, facing the windows</td></tr>
-    <tr><td><a href="https://vanacool.ee/vaibad/vaip-parsia-2/">Persian wool rug</a></td><td>308 × 217 cm</td><td>Under the front of the sofa and the coffee table</td></tr>
-    <tr><td><a href="https://vanacool.ee/lauad/diivanilaud-ikea-2/">IKEA glass coffee table</a>, 1980s, kidney-shaped</td><td>103 × 81 cm, 44 cm high</td><td>35 cm in front of the sofa</td></tr>
+    <tr><td><a href="https://www.rug.ee/ee/diivan-nogaro-2-ne-kiara-858-40724">Sofa NOGARO, 2-seater</a>, rust velvet</td><td>196 × 100 cm, 72 cm high</td><td>Back to the kitchen, facing the standing desk</td></tr>
+    <tr><td><a href="https://vanacool.ee/vaibad/vaip-parsia-2/">Persian wool rug</a></td><td>308 × 217 cm</td><td>Lengthwise under the front of the sofa and the coffee table</td></tr>
+    <tr><td><a href="https://vanacool.ee/lauad/diivanilaud-ikea-2/">IKEA glass coffee table</a>, 1980s, kidney-shaped</td><td>103 × 81 cm, 44 cm high</td><td>35 cm in front of the sofa, facing the desk</td></tr>
     <tr><td><a href="https://vanacool.ee/pehme_moobel/tugitool-nahk-4/">Leather swivel armchair</a>, 1970s–80s</td><td>78 cm wide, back 91 cm high</td><td>Corner by the left window, turned toward the sofa</td></tr>
     <tr><td>Standing desk with two speakers</td><td>160 × 80 cm, shown lowered at 74 cm (sizes assumed)</td><td>Left wall, opposite the kitchen</td></tr>
+    <tr><td>Bed with a base, sheets, duvet and two pillows</td><td>180 × 200 cm, mattress top 55 cm high</td><td>Bed nook, head to the stairwell wall, along the bathroom wall</td></tr>
+    <tr><td>Nightstand, mid-century style, two drawers</td><td>38 × 35 cm, 56 cm high, sized for the 46 cm gap beside the bed</td><td>Between the bed and the hall wall</td></tr>
+    <tr><td>Table lamp, mid-century style</td><td>29 cm high, shade 21 cm across</td><td>On the nightstand</td></tr>
    </tbody>
   </table>
  </div>
@@ -375,10 +378,10 @@ const start = () => {
       meshes.push(o);
     });
     scene.add(gltf.scene);
+    gltf.scene.updateMatrixWorld(true); // the file's root turns mm/Z-up into m/Y-up
     // The rug's pattern, laid just above the rug wherever the model puts it
     const rug = gltf.scene.getObjectByName('Rug');
     if (rug && window.makeRug) {
-      gltf.scene.updateMatrixWorld(true); // the file's root turns mm/Z-up into m/Y-up
       const box = new THREE.Box3().setFromObject(rug);
       const sx = box.max.x - box.min.x, sz = box.max.z - box.min.z;
       const tex = new THREE.CanvasTexture(makeRug(Math.max(sx, sz) * 1000, Math.min(sx, sz) * 1000, 2048));
@@ -391,6 +394,22 @@ const start = () => {
       top.position.set((box.min.x + box.max.x) / 2, box.max.y + 0.0006, (box.min.z + box.max.z) / 2);
       top.receiveShadow = true;
       scene.add(top);
+    }
+    // The bedside lamp is on: its bulb and shade glow, and a soft warm light falls around it
+    let bulb = null;
+    gltf.scene.traverse(o => {
+      const n = o.name.toLowerCase();
+      if (!o.isMesh || !n.startsWith('lamp') || !/bulb|shade/.test(n)) return;
+      const isBulb = n.includes('bulb');
+      o.material = o.material.clone();
+      o.material.emissive.set(isBulb ? 0xffe6b0 : 0xffb347);
+      o.material.emissiveIntensity = isBulb ? 1 : 0.18;
+      if (isBulb) { bulb = o; o.castShadow = false; }
+    });
+    if (bulb) {
+      const glow = new THREE.PointLight(0xffc98a, 0.3, 1.6, 2);
+      new THREE.Box3().setFromObject(bulb).getCenter(glow.position);
+      scene.add(glow);
     }
     statusEl.classList.add('hide');
   }, () => fail('The model could not be read.'));

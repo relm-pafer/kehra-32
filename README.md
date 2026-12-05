@@ -22,7 +22,7 @@ The page in `docs/` loads three.js from jsDelivr. The model is embedded in `docs
 - a 3D overview, a top-down plan and an inside view
 - a measuring tool: click two points to get the distance between them
 - an oak herringbone floor, drawn in the browser by `docs/floor.js` (600 × 120 mm planks, spines parallel to the window wall)
-- furniture: sofa, Persian rug, glass coffee table, leather armchair, and a standing desk with speakers. Sizes and positions are in [`dimensions.md`](dimensions.md#furniture-in-the-model). The rug's pattern is drawn by `docs/rug.js`.
+- furniture: a 2-seater sofa and glass coffee table facing a standing desk with speakers, a Persian rug, a leather armchair, and in the bed nook a 180 cm bed with a nightstand and lamp. Sizes and positions are in [`dimensions.md`](dimensions.md#furniture-in-the-model). The rug's pattern is drawn by `docs/rug.js`. The page shows the lamp switched on.
 
 ## Putting it online with Vercel
 
@@ -48,8 +48,8 @@ Things to know:
 
 ## Updating the model
 
-1. Change the parameters in `Korter 32.sc` in SolidCraft. Note the new value in `dimensions.md`. Furniture moves with `SofaX`, `SofaY`, `RugX`, `RugY`, `TableX`, `TableY`, `ChairX`, `ChairY`, `ChairA`, `DeskY` and `DeskH`.
-2. Export to glTF (`file.export`, format `glb`, `chord: 2`), replacing `Korter 32.glb`. The 2 mm chord tolerance keeps the file about 0.4 MB. The default is several times larger.
+1. Change the parameters in `Korter 32.sc` in SolidCraft. Note the new value in `dimensions.md`. Furniture moves with `SofaX`, `SofaY`, `RugX`, `RugY`, `TableX`, `TableY`, `ChairX`, `ChairY`, `ChairA`, `DeskY`, `DeskH`, `BedX`, `BedY`, `NightX` and `NightY`. The sofa's width is `SofaW` and the bed's size `BedW` × `BedL`.
+2. Export to glTF (`file.export`, format `glb`, `chord: 2`), replacing `Korter 32.glb`. The 2 mm chord tolerance keeps the file about 0.6 MB. The default is several times larger.
 3. Rebuild `docs/model.js` from the new `.glb`. It is `window.KORTER32_GLB="<base64 of the .glb>";`.
 
 The herringbone in `Korter 32.sc` is a decal (an image on the floor's top face). It shows in SolidCraft's viewport but not in its renders or the `.glb`. If the room size changes, update the floor plane size in `docs/index.html` too.
