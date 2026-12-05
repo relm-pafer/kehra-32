@@ -47,12 +47,22 @@ The bathroom's top wall is 115 thick (2510 − 2395). Other interior walls are a
 | Opening | Size (mm) | Position | Source | Param |
 |---|---|---|---|---|
 | Entrance door (EI30 fire-rated) | 1000 wide | stairwell wall, 110 from the bed-nook wall, so it starts right at the wardrobe front; drawn opening outward | printed | `EntW`, `EntOff` |
-| Bathroom door | 800 wide | 295 from the bathroom's left wall; opens out into the living room, hinge on the left | printed | `BdW`, `BdOff` |
+| Bathroom door | 800 wide | 295 from the bathroom's left wall. The plan draws a hinged door opening into the living room. The model has a pocket door instead: it slides right into the wall toward the kitchen and is shown half open. | width and position printed; pocket door is a choice | `BdW`, `BdOff`, `BdSlide` |
 | Left window (A-2) | ≈ 1800 wide | starts ≈ 928 from the left wall | scaled (two plans agree within ~50) | `WinW`, `WinPier`, `WinR` |
 | Right window (A-2) | ≈ 1800 wide | 1000 of wall between the windows; ends ≈ 880 from the right wall | scaled | `WinW`, `WinPier`, `WinR` |
 | Window sill height | **0 (assumed floor-length)** | – | assumed | `WinSill` |
 | Window top height | 2300 | – | assumed | `WinTop` |
 | Door height | 2100 | – | assumed | `DoorH` |
+
+**The bathroom's pocket door:**
+- The door is 40 thick and slides inside the 115 wall between the bathroom and the living room. `BdSlide` sets how far it is open: 0 is closed, 800 is fully open.
+- The pocket runs from the opening to about x 6220. Along those 0.82 m of wall, nothing can go into the wall on either side: no pipes, wires, sockets or screws. That includes about 16 cm behind the pipe shaft.
+- If the wall is built of blocks, that part has to be rebuilt around a pocket-door frame. Frames are made for walls about 100–125 thick. Ask the developer before the walls are finished.
+- A pocket door seals and blocks sound less well than a hinged door.
+- A sliding door on the face of the wall doesn't fit:
+  - On the living-room side, the kitchen run starts 41 cm to the right of the opening.
+  - To the left, there are only 30 cm of wall before the open bed nook.
+  - Inside the bathroom, the pipe shaft leaves 66 cm of travel.
 
 ## Fixed items shown on the plan (and in the model)
 
@@ -101,7 +111,7 @@ Each piece is its own component in `Korter 32.sc`. To move a piece, change its p
 | Table lamp, mid-century style: teak base, brass stem, mustard shade | 290 high, shade 210 across | assumed | on the nightstand | follows `NightX`, `NightY` |
 | Banana, for scale | about 200 long with the stem, 36 thick | an average banana | on the coffee table glass | `BananaX`, `BananaY`, `BananaA`; follows the table |
 
-- Around the sofa: 1.3 m to the kitchen fronts behind it, and the open bathroom door clears its back corner by about 10 cm. The rug starts 81 cm from the desk, which leaves standing room at the desk.
+- Around the sofa: 1.3 m to the kitchen fronts behind it. The bathroom door slides into the wall, so nothing swings into that path. The rug starts 81 cm from the desk, which leaves standing room at the desk.
 - The shop pages give the armchair's depth as 54 cm, which is probably the seat. The model's chair is about 83 cm deep with the back reclined.
 - A 180 cm bed against the bathroom wall leaves 46 cm to the hall wall, or 43 cm past the duvet. That fits a nightstand about 38 cm wide. A 160 cm bed would leave about 65 cm. `BedX` follows `BedW`, so the bed stays against the bathroom wall when its width changes.
 - The rug's pattern in the web viewer is drawn to look like the photo: red field, navy-and-ivory medallion, light-blue corners. In SolidCraft the rug is plain red.
@@ -125,5 +135,6 @@ Measure walls at floor level, wall to wall (ignore skirting boards).
 | Kitchen: run length, counter height, wall cabinets, appliances included, fridge tall or under-counter | 3361, 900 | |
 | Bathroom: shaft box size, shower size, vanity size | 350×950 / 800 / 600×900 | |
 | Interior wall thickness | 100 | |
+| Wall between the bathroom and the living room (for the pocket door): blocks or studs; pipes or wires in it | 115 thick | |
 | Sockets, switches, ceiling lights, TV / internet points (mark on a printout) | not shown | |
 | Balcony: depth and width | 988 / ≈ 5900 | |

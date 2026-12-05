@@ -156,7 +156,7 @@ li b{font-weight:600}
      <tr><td>Floor</td><td>Oak herringbone in the model, 60 × 12 cm planks; tiles in the shower room</td></tr>
      <tr><td>Windows</td><td>Two, 1.80 m wide each, 1.00 m apart</td></tr>
      <tr><td>Entrance door</td><td>1.00 m, opens out to the stairwell</td></tr>
-     <tr><td>Bathroom door</td><td>0.80 m, opens into the living room (red on the floor)</td></tr>
+     <tr><td>Bathroom door</td><td>0.80 m pocket door: slides into the wall toward the kitchen (shown half open)</td></tr>
      <tr><td>Kitchen</td><td>3.36 m along the right wall, 60 cm deep</td></tr>
      <tr><td>Wardrobe</td><td>70 cm deep, about 2.0 m long</td></tr>
      <tr><td>Shower</td><td>About 80 × 80 cm</td></tr>
@@ -172,6 +172,7 @@ li b{font-weight:600}
     <li><b>A possible beam</b> or lowered ceiling about 1 m from the windows, dashed on the plan.</li>
     <li><b>The fridge,</b> tall or under the counter.</li>
     <li><b>Radiators, sockets and lights,</b> which the plan does not show.</li>
+    <li><b>The wall for the bathroom's pocket door:</b> blocks or studs, and any pipes or wires in it.</li>
    </ul>
   </div>
  </div>
@@ -234,7 +235,7 @@ const start = () => {
   scene.add(sun, sun.target);
 
   // Oak herringbone over the floor, 1 mm above the model's plain floor. It runs under the
-  // walls and fittings, and under the shower-room tiles (3 mm) and the door-swing mark (2 mm).
+  // walls and fittings, and under the shower-room tiles (3 mm).
   if (window.makeHerringbone) {
     const art = makeHerringbone(2048), T = art.tileMm;
     const tex = new THREE.CanvasTexture(art);
